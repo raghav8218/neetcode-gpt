@@ -20,6 +20,7 @@ class Solution(nn.Module):
     def forward(self, images: TensorType[float]) -> TensorType[float]:
         torch.manual_seed(0)
         output=self.model(images)
+        output=torch.round(output*10000)/10000
         return output
         # images shape: (batch_size, 784)
         # Return the model's prediction to 4 decimal places
